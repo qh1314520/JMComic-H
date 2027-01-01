@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LaunchTheme" parent="LaunchBase">
+        <item name="android:windowSplashScreenBackground">@color/launch_canvas</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_padded</item>
+    </style>
+    <style name="LaunchLight" parent="LaunchTheme">
+        <item name="android:windowSplashScreenBackground">#F6F6F8</item>
+    </style>
+    <style name="LaunchDark" parent="LaunchTheme">
+        <item name="android:windowSplashScreenBackground">#0D0E11</item>
+    </style>
+</resources>
