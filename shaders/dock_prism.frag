@@ -1,8 +1,5 @@
 #include <flutter/runtime_effect.glsl>
 
-// Tab optics adapted from GlassTabBar / unzoid liquid-glass (MIT, see
-// assets/licenses/liquid-glass-LICENSE.txt). Explicit page and icon samplers
-// adapted from dock-gl.js by simot0etf (MIT).
 uniform vec4 sceneRect;
 uniform vec4 barRect;
 uniform vec4 lensRect;

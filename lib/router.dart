@@ -13,7 +13,7 @@ import 'features/library/library_screen.dart';
 import 'features/reader/reader_screen.dart';
 import 'features/search/global_search_overlay.dart';
 import 'features/section/section_screen.dart';
-import 'features/settings/license_screen.dart';
+import 'features/settings/about_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/shell/app_shell.dart';
 import 'features/shell/tab_transition.dart';
@@ -76,7 +76,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/license',
         pageBuilder: (context, state) =>
-            _adaptivePage(state, const LicenseScreen()),
+            _adaptivePage(state, const AboutScreen()),
       ),
       GoRoute(path: '/preferences', redirect: (_, _) => '/settings'),
       GoRoute(
@@ -183,5 +183,7 @@ class _SystemIconClip extends CustomClipper<Rect> {
 Page<void> _adaptivePage(GoRouterState state, Widget child) =>
     MaterialPage<void>(
       key: state.pageKey,
-      child: child is ReaderScreen ? child : _PageCanvas(child: child),
+      child: child is ReaderScreen || child is AboutScreen
+          ? child
+          : _PageCanvas(child: child),
     );

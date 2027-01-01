@@ -1,4 +1,4 @@
-// Adapted from dock-gl.js (simot0etf, MIT). Both passes operate in dp.
+// Both passes operate in dp.
 #include <flutter/runtime_effect.glsl>
 
 uniform vec2 uSize;

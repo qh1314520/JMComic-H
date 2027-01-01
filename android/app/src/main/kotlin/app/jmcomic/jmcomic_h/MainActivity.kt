@@ -1,6 +1,7 @@
 package app.jmcomic.jmcomic_h
 
 import android.net.ConnectivityManager
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.security.keystore.KeyGenParameterSpec
@@ -20,6 +21,14 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
+    private val updates = AppUpdates(this)
+
+    @Deprecated("FlutterActivity forwards activity results to plugins")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == AppUpdates.INSTALL_PERMISSION) updates.resumeInstall()
+    }
+
     private var downloadNetworkMonitor: DownloadNetworkMonitor? = null
     private var waitingForSplash = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     private var splashResult: MethodChannel.Result? = null
@@ -110,6 +119,8 @@ class MainActivity : FlutterActivity() {
                     }
                 )
                 "version" -> result.success(packageManager.getPackageInfo(packageName, 0).versionName)
+                "openGitHub" -> updates.openBrowser(call.arguments as String, result)
+                "installUpdate" -> updates.install(call.arguments as String, result)
                 else -> result.notImplemented()
             }
         }

@@ -40,6 +40,7 @@ class AppSettings {
     this.volumePageTurn = false,
     this.autoTraditionalSearch = true,
     this.autoCheckIn = true,
+    this.autoCheckUpdates = true,
   });
 
   final ThemeMode themeMode;
@@ -48,6 +49,7 @@ class AppSettings {
   final bool volumePageTurn;
   final bool autoTraditionalSearch;
   final bool autoCheckIn;
+  final bool autoCheckUpdates;
 
   AppSettings copyWith({
     ThemeMode? themeMode,
@@ -56,6 +58,7 @@ class AppSettings {
     bool? volumePageTurn,
     bool? autoTraditionalSearch,
     bool? autoCheckIn,
+    bool? autoCheckUpdates,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -65,6 +68,7 @@ class AppSettings {
       autoTraditionalSearch:
           autoTraditionalSearch ?? this.autoTraditionalSearch,
       autoCheckIn: autoCheckIn ?? this.autoCheckIn,
+      autoCheckUpdates: autoCheckUpdates ?? this.autoCheckUpdates,
     );
   }
 }
@@ -79,6 +83,7 @@ class SettingsController extends Notifier<AppSettings> {
   static const _kVolumePageTurn = 'settings.volumePageTurn';
   static const _kAutoTraditional = 'settings.autoTraditionalSearch';
   static const _kAutoCheckIn = 'settings.autoCheckIn';
+  static const _kAutoCheckUpdates = 'settings.autoCheckUpdates';
 
   @override
   AppSettings build() {
@@ -102,6 +107,7 @@ class SettingsController extends Notifier<AppSettings> {
       preloadPages: (_prefs.getInt(_kPreload) ?? 3).clamp(1, 10),
       volumePageTurn: _prefs.getBool(_kVolumePageTurn) ?? false,
       autoCheckIn: _prefs.getBool(_kAutoCheckIn) ?? true,
+      autoCheckUpdates: _prefs.getBool(_kAutoCheckUpdates) ?? true,
     );
   }
 
@@ -134,6 +140,11 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setAutoCheckIn(bool enabled) async {
     state = state.copyWith(autoCheckIn: enabled);
     await _prefs.setBool(_kAutoCheckIn, enabled);
+  }
+
+  Future<void> setAutoCheckUpdates(bool enabled) async {
+    state = state.copyWith(autoCheckUpdates: enabled);
+    await _prefs.setBool(_kAutoCheckUpdates, enabled);
   }
 }
 

@@ -1,8 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-// GlassTabBar motion adapted from ui.mxme.cn and unzoid/liquid-glass, MIT.
-// See assets/licenses/liquid-glass-LICENSE.txt for copyright and license.
 class DockMotion {
   DockMotion(this.selected) {
     rest(selected);
@@ -193,7 +191,7 @@ class DockMotion {
       _flex.reset();
     }
     final moving = active.any((v) => v) || _bending || _arriving || _lowering;
-    // The reference clears animated geometry once its driver stops.
+    // Snap to the final geometry when the animation settles.
     if (!moving && !held) rest(selected);
     return moving;
   }

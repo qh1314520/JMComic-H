@@ -1,7 +1,7 @@
 name: jmcomic_h
 description: "JMComic-H：面向 Android 与 iOS 的第三方 JMComic 阅读客户端。"
 publish_to: "none"
-version: 1.5.162+209
+version: 1.5.169+216
 environment:
   sdk: ^3.14.3
 
@@ -34,9 +34,9 @@ flutter:
   uses-material-design: true
   shaders:
     - shaders/dock_prism.frag
+  licenses:
+    - assets/licenses/THIRD_PARTY_NOTICES.txt
   assets:
-    - assets/licenses/dock-gl-LICENSE.txt
-    - assets/licenses/liquid-glass-LICENSE.txt
     - assets/fonts/CupertinoIcons-LICENSE.txt
     - assets/fonts/MaterialIcons-LICENSE.txt
     - assets/data/

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/theme/app_palette.dart';
+import '../../ui/widgets/app_surface.dart';
 import '../../ui/widgets/app_top_bar.dart';
 import '../../ui/widgets/pressable.dart';
 
@@ -248,6 +249,69 @@ class SettingsValue extends StatelessWidget {
           ],
         );
       },
+    ),
+  );
+}
+
+Widget settingsToggle(
+  BuildContext context,
+  String label,
+  bool value,
+  ValueChanged<bool> change, {
+  IconData? icon,
+  String? disabledHint,
+}) {
+  final enabled = disabledHint == null;
+  final active = enabled && value;
+  final onTap = enabled ? () => change(!active) : null;
+  return Semantics(
+    container: true,
+    label: label,
+    hint: disabledHint,
+    enabled: enabled,
+    toggled: active,
+    onTap: onTap,
+    excludeSemantics: true,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 54),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
+        child: Row(
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 22, color: context.palette.textPrimary),
+              const SizedBox(width: 12),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: context.palette.textPrimary,
+                    ),
+                  ),
+                  if (disabledHint != null)
+                    Text(
+                      disabledHint,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.palette.textSecondary,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            AppToggle(value: active, onChanged: enabled ? change : null),
+          ],
+        ),
+      ),
     ),
   );
 }

@@ -14,6 +14,7 @@ import '../../ui/theme/app_palette.dart';
 import '../../ui/widgets/app_sheet.dart';
 import '../../ui/widgets/app_surface.dart';
 import '../../ui/widgets/modal_visibility.dart';
+import '../update/github_update.dart';
 import 'account_controller.dart';
 import 'account_sync_screen.dart';
 import 'blocking_controller.dart';
@@ -40,7 +41,7 @@ class PreferenceGroups extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => SettingsGroup(
     indent: 50,
     children: [
-      _toggle(
+      settingsToggle(
         context,
         '自动签到',
         ref.watch(settingsProvider.select((s) => s.autoCheckIn)),
@@ -62,6 +63,7 @@ class PreferenceGroups extends ConsumerWidget {
         ),
       SettingsLink(
         title: '关于 JMComic-H',
+        value: ref.watch(updateProvider) == null ? null : '有新版本',
         icon: Icons.info_outline_rounded,
         onTap: () => context.push('/license'),
       ),
@@ -246,7 +248,7 @@ class _PreferenceScreenState extends ConsumerState<_PreferenceScreen> {
                 choices: [for (var i = 1; i <= 10; i++) (i, '$i 页')],
                 onChanged: actions.setPreloadPages,
               ),
-              _toggle(
+              settingsToggle(
                 context,
                 '音量键翻页',
                 settings.volumePageTurn,
@@ -299,7 +301,7 @@ class _PreferenceScreenState extends ConsumerState<_PreferenceScreen> {
     final owner = ref.watch(accountStorageUidProvider);
     return SettingsGroup(
       children: [
-        _toggle(
+        settingsToggle(
           context,
           '简繁同步检索',
           settings.autoTraditionalSearch,
@@ -463,67 +465,4 @@ class _PreferenceScreenState extends ConsumerState<_PreferenceScreen> {
     );
     controller.dispose();
   }
-}
-
-Widget _toggle(
-  BuildContext context,
-  String label,
-  bool value,
-  ValueChanged<bool> change, {
-  IconData? icon,
-  String? disabledHint,
-}) {
-  final enabled = disabledHint == null;
-  final active = enabled && value;
-  final onTap = enabled ? () => change(!active) : null;
-  return Semantics(
-    container: true,
-    label: label,
-    hint: disabledHint,
-    enabled: enabled,
-    toggled: active,
-    onTap: onTap,
-    excludeSemantics: true,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 54),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
-        child: Row(
-          children: [
-            if (icon != null) ...[
-              Icon(icon, size: 22, color: context.palette.textPrimary),
-              const SizedBox(width: 12),
-            ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: context.palette.textPrimary,
-                    ),
-                  ),
-                  if (disabledHint != null)
-                    Text(
-                      disabledHint,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: context.palette.textSecondary,
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            AppToggle(value: active, onChanged: enabled ? change : null),
-          ],
-        ),
-      ),
-    ),
-  );
 }

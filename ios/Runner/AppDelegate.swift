@@ -30,11 +30,22 @@ import UIKit
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
     info.setMethodCallHandler { call, result in
-      guard call.method == "version" else {
+      switch call.method {
+      case "version":
+        result(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
+      case "openGitHub":
+        guard let value = call.arguments as? String, let url = URL(string: value),
+              url.scheme == "https", url.host == "github.com" else {
+          result(FlutterError(code: "url", message: nil, details: nil))
+          return
+        }
+        UIApplication.shared.open(url) { opened in
+          if opened { result(nil) }
+          else { result(FlutterError(code: "browser", message: nil, details: nil)) }
+        }
+      default:
         result(FlutterMethodNotImplemented)
-        return
       }
-      result(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
     }
     AccountSessionStorage.removeLegacyConnection()
     let channel = FlutterMethodChannel(

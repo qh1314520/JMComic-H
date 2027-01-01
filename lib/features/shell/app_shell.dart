@@ -18,6 +18,9 @@ import '../library/library_controller.dart';
 import '../search/global_search_overlay.dart';
 import '../settings/account_controller.dart';
 import '../settings/reader_avatar.dart';
+import '../settings/settings_controller.dart';
+import '../update/github_update.dart';
+import '../update/update_sheet.dart';
 
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.navigationShell});
@@ -41,6 +44,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onResume: _onResume);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkUpdates());
     unawaited(_syncProfile());
     _network = Connectivity().onConnectivityChanged.listen((links) {
       RouteBook.shared.links(links);
@@ -52,6 +56,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   }
 
   void _onResume() {
+    unawaited(_checkUpdates());
     final now = DateTime.now();
     if (!DateUtils.isSameDay(now, _opened)) {
       _opened = now;
@@ -59,6 +64,27 @@ class _AppShellState extends ConsumerState<AppShell> {
     }
     _recoverOnline();
     unawaited(_syncProfile());
+  }
+
+  Future<void> _checkUpdates() async {
+    if (!mounted || !ref.read(settingsProvider).autoCheckUpdates) return;
+    AppRelease? release;
+    try {
+      release = await ref.read(updateProvider.notifier).check(automatic: true);
+    } catch (_) {
+      // Automatic checks stay quiet when offline. Manual checks report errors.
+      return;
+    }
+    if (!mounted ||
+        release == null ||
+        !ref.read(settingsProvider).autoCheckUpdates ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed ||
+        ModalRoute.of(context)?.isCurrent != true ||
+        appModalVisible.value ||
+        ref.read(globalSearchLayerProvider) != SearchLayer.closed) {
+      return;
+    }
+    await showUpdateSheet(context, release);
   }
 
   Future<void> _syncProfile() async {

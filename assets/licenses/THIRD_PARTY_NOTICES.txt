@@ -1,4 +1,7 @@
+JMComic-H dock optics and motion
+
 MIT License
+Copyright (c) 画心人 (simot0etf)
 Copyright (c) 2026 Glass HQ
 Copyright (c) 2026 unzoid
 Copyright (c) 2026 ktiays (UiUi)
